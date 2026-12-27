@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nguyễn Công Đại Phát — Portfolio Frontend Developer</title>
+  <meta name="description" content="Portfolio cá nhân của Nguyễn Công Đại Phát, sinh viên Công nghệ thông tin định hướng Frontend Developer: giới thiệu, kỹ năng, dự án và liên hệ.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Font Be Vietnam Pro (nội dung) và JetBrains Mono (chữ kiểu code) - Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+
+  <!-- Đặt giao diện đã lưu TRƯỚC khi trang được vẽ, để không bị nháy sáng/tối -->
+  <script>
+    (function () {
+      var giaoDien = null;
+      try { giaoDien = localStorage.getItem("giao-dien"); } catch (e) {}
+      if (giaoDien !== "sang" && giaoDien !== "toi") {
+        giaoDien = matchMedia("(prefers-color-scheme: dark)").matches ? "toi" : "sang";
+      }
+      document.documentElement.setAttribute("data-giao-dien", giaoDien);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== 1. ĐẦU TRANG + MENU ===== -->
+  <header class="dau-trang">
+    <div class="khung dau-trang-trong">
+      <a class="logo" href="#trang-chu">Đại Phát<span class="logo-cham">.</span></a>
+
+      <nav class="thanh-menu" id="menu-chinh" aria-label="Điều hướng chính">
+        <ul class="ds-menu">
+          <li><a class="lien-ket-menu" href="#trang-chu">Trang chủ</a></li>
+          <li><a class="lien-ket-menu" href="#gioi-thieu">Giới thiệu</a></li>
+          <li><a class="lien-ket-menu" href="#ky-nang">Kỹ năng</a></li>
+          <li><a class="lien-ket-menu" href="#du-an">Dự án</a></li>
+          <li><a class="lien-ket-menu" href="#hanh-trinh">Hành trình</a></li>
+          <li><a class="lien-ket-menu" href="#lien-he">Liên hệ</a></li>
+        </ul>
+      </nav>
+
+      <div class="cum-nut">
+        <a class="nut nut-vien nut-nho" href="assets/cv.pdf" download>Tải CV</a>
+        <button class="nut-tron" id="nut-doi-giao-dien" type="button" aria-label="Chuyển sang giao diện tối">
+          <svg class="bieu-tuong bieu-tuong-mat-trang" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>
+          <svg class="bieu-tuong bieu-tuong-mat-troi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>
+        </button>
+        <button class="nut-tron nut-menu" id="nut-menu" type="button" aria-expanded="false" aria-controls="menu-chinh" aria-label="Mở menu">
+          <svg class="bieu-tuong bieu-tuong-mo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="bieu-tuong bieu-tuong-dong" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== 2. MỞ ĐẦU (HERO) ===== -->
+    <section class="mo-dau" id="trang-chu" aria-labelledby="tieu-de-chinh">
+      <div class="khung mo-dau-luoi">
+        <div class="mo-dau-chu">
+          <p class="tieu-de-nho">Xin chào, tôi là</p>
+          <h1 id="tieu-de-chinh">Nguyễn Công Đại Phát</h1>
+          <p class="vai-tro">Sinh viên Công nghệ thông tin — Định hướng <strong>Frontend Developer</strong></p>
+          <!-- TODO: viết 30–60 từ về bạn -->
+          <p class="mo-ta-ngan">Tôi là sinh viên năm 2 CNTT tại ĐH Sư phạm Kỹ thuật Đà Nẵng, yêu thích xây dựng giao diện web gọn gàng và dễ dùng. Đang rèn luyện HTML/CSS cùng nền tảng Java, SQL, GitHub, tôi tìm kiếm cơ hội thực tập Frontend để học hỏi từ dự án thực tế.</p>
+          <div class="mo-dau-nut">
+            <a class="nut nut-chinh" href="#du-an">Xem dự án</a>
+            <a class="nut nut-vien" href="#lien-he">Liên hệ</a>
+          </div>
+        </div>
+        <div class="mo-dau-anh">
+          <div class="khung-anh">
+            <img src="assets/images/anhdaidien.jpg" width="480" height="480" alt="Ảnh đại diện của Nguyễn Công Đại Phát">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. GIỚI THIỆU ===== -->
+    <section class="khu-vuc" id="gioi-thieu" aria-labelledby="tieu-de-gioi-thieu">
+      <div class="khung">
+        <header class="khu-vuc-dau">
+          <p class="tieu-de-nho">Giới thiệu</p>
+          <h2 id="tieu-de-gioi-thieu">Đôi nét về tôi</h2>
+        </header>
+        <div class="gioi-thieu-luoi">
+          <div class="gioi-thieu-chu">
+            <!-- TODO: tổng 100–200 từ -->
+            <p>Tôi học năm 2 CNTT, có nền tảng SQL, Java và GitHub. Tôi bắt đầu thích làm web từ lúc thử viết HTML/CSS.</p>
+            <p>Tôi theo hướng Frontend Developer, thích làm giao diện gọn gàng, dễ dùng và giữ code sạch.</p>
+            <p class="muc-tieu"><strong>Mục tiêu ngắn hạn:</strong> Trong 6–12 tháng tới, tôi tập trung học chắc HTML/CSS nâng cao và JavaScript, tự hoàn thiện 2–3 dự án web cá nhân đưa lên GitHub, đồng thời tìm cơ hội thực tập Frontend để học hỏi quy trình làm việc thực tế.</p>
+            <ul class="diem-manh" aria-label="Điểm mạnh">
+              <li><strong>Nền tảng CNTT cốt lõi vững</strong><span>Đang học bài bản HTML/CSS, Java, SQL và GitHub, sẵn sàng đào sâu sang mảng Frontend.</span></li>
+              <li><strong>Nền tảng tiếng Anh B1</strong><span>Tôi duy trì rèn luyện tiếng Anh hằng ngày, đủ nền tảng để tra cứu tài liệu kỹ thuật cơ bản và chủ động học công nghệ web mới.</span></li>
+            </ul>
+            <a class="nut nut-chinh" href="assets/cv.pdf" target="_blank" rel="noopener">Mở CV (PDF)</a>
+          </div>
+          <aside class="the-hoc-van">
+            <h3>Học vấn</h3>
+            <dl>
+              <dt>Trường</dt><dd>Trường Đại học Sư phạm Kỹ thuật - Đại học Đà Nẵng</dd>
+              <dt>Ngành học</dt><dd>Công nghệ thông tin</dd>
+              <dt>Thời gian</dt><dd>2025 – 2029</dd>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. KỸ NĂNG ===== -->
+    <section class="khu-vuc khu-vuc-nen" id="ky-nang" aria-labelledby="tieu-de-ky-nang">
+      <div class="khung">
+        <header class="khu-vuc-dau">
+          <p class="tieu-de-nho">Kỹ năng</p>
+          <h2 id="tieu-de-ky-nang">Tôi có thể làm gì</h2>
+          <p>Các mức phần trăm là <strong>mức tự đánh giá</strong> của bản thân.</p>
+        </header>
+        <div class="ky-nang-luoi">
+          <section class="nhom-ky-nang" aria-labelledby="tieu-de-chuyen-mon">
+            <h3 id="tieu-de-chuyen-mon">Kỹ năng chuyên môn</h3>
+            <!-- Mỗi kỹ năng: sửa tên, số --muc và dòng minh chứng cho đúng thực tế -->
+            <ul class="ds-ky-nang">
+              <li class="ky-nang-dong" style="--muc: 85">
+                <div class="ky-nang-tren"><span>HTML5</span><span>85% (tự đánh giá)</span></div>
+                <div class="thanh"><span class="thanh-day"></span></div>
+                <p>Dùng thẻ ngữ nghĩa, biểu mẫu, cấu trúc trang chuẩn.</p>
+              </li>
+              <li class="ky-nang-dong" style="--muc: 80">
+                <div class="ky-nang-tren"><span>CSS3</span><span>80% (tự đánh giá)</span></div>
+                <div class="thanh"><span class="thanh-day"></span></div>
+                <p>Flexbox, Grid, biến CSS và thiết kế responsive.</p>
+              </li>
+              <li class="ky-nang-dong" style="--muc: 70">
+                <div class="ky-nang-tren"><span>JavaScript</span><span>70% (tự đánh giá)</span></div>
+                <div class="thanh"><span class="thanh-day"></span></div>
+                <p>Xử lý DOM, sự kiện, kiểm tra biểu mẫu, localStorage.</p>
+              </li>
+              <li class="ky-nang-dong" style="--muc: 60">
+                <div class="ky-nang-tren"><span>Git &amp; GitHub</span><span>60% (tự đánh giá)</span></div>
+                <div class="thanh"><span class="thanh-day"></span></div>
+                <p>Commit và đẩy mã nguồn các bài tập lên GitHub.</p>
+              </li>
+            </ul>
+          </section>
+          <section class="nhom-ky-nang" aria-labelledby="tieu-de-bo-tro">
+            <h3 id="tieu-de-bo-tro">Kỹ năng bổ trợ</h3>
+            <ul class="ds-mem">
+              <li class="the-mem"><h4>Làm việc nhóm</h4><p>Phối hợp chia việc và tổng hợp bài tập nhóm trên lớp.</p></li>
+              <li class="the-mem"><h4>Thuyết trình</h4><p>Trình bày rõ ràng báo cáo và demo bài tập trước lớp.</p></li>
+              <li class="the-mem"><h4>Quản lý thời gian</h4><p>Cân đối tốt lịch học trên trường, ôn bài và tự học web.</p></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. DỰ ÁN ===== -->
+    <section class="khu-vuc" id="du-an" aria-labelledby="tieu-de-du-an">
+      <div class="khung">
+        <header class="khu-vuc-dau">
+          <p class="tieu-de-nho">Dự án</p>
+          <h2 id="tieu-de-du-an">Sản phẩm đã thực hiện</h2>
+        </header>
+
+        <!-- data-loc của nút phải TRÙNG data-nhom của thẻ dự án -->
+        <div class="thanh-loc" role="group" aria-label="Lọc dự án theo nhóm">
+          <button class="nut-loc dang-chon" type="button" data-loc="tat-ca" aria-pressed="true">Tất cả</button>
+          <button class="nut-loc" type="button" data-loc="website" aria-pressed="false">Website</button>
+          <button class="nut-loc" type="button" data-loc="application" aria-pressed="false">Application</button>
+          <button class="nut-loc" type="button" data-loc="design" aria-pressed="false">Thiết kế giao diện</button>
+        </div>
+
+        <div class="luoi-du-an">
+          <article class="the-du-an" data-nhom="website">
+            <img src="assets/project-1.jpg" width="640" height="400" loading="lazy" alt="Ảnh minh họa dự án website thứ nhất">
+            <div class="the-du-an-noi-dung">
+              <span class="nhan-nhom">Website</span>
+              <h3>Website portfolio cá nhân</h3>
+              <p>Trang web giới thiệu bản thân, kỹ năng và các dự án, xem tốt trên điện thoại và máy tính.</p>
+              <p><strong>Công nghệ:</strong> HTML5, CSS3, JavaScript</p>
+              <p><strong>Vai trò:</strong> Cá nhân, sản phẩm của học phần Thiết kế web</p>
+              <div class="du-an-lien-ket"><a href="https://github.com/Tyniz19/portfolio" target="_blank" rel="noopener">Mã nguồn</a></div>
+              <button class="nut nut-chinh nut-nho" type="button" data-mo="p1">Xem chi tiết</button>
+            </div>
+          </article>
+
+          <article class="the-du-an" data-nhom="application">
+            <img src="assets/project-2.svg" width="640" height="400" loading="lazy" alt="Ảnh minh họa dự án ứng dụng">
+            <div class="the-du-an-noi-dung">
+              <span class="nhan-nhom">Application</span>
+              <h3>Tìm số hoàn hảo</h3>
+              <p>Nhập n và tìm các số hoàn hảo từ 1 đến n, gồm ba phiên bản từ nhập bằng prompt đến tách thành hàm.</p>
+              <p><strong>Công nghệ:</strong> HTML5, JavaScript</p>
+              <p><strong>Vai trò:</strong> Cá nhân, bài tập học phần JavaScript</p>
+              <div class="du-an-lien-ket"><a href="https://github.com/Tyniz19/bt1-javascript.git" target="_blank" rel="noopener">Mã nguồn</a></div>
+              <button class="nut nut-chinh nut-nho" type="button" data-mo="p2">Xem chi tiết</button>
+            </div>
+          </article>
+
+          <article class="the-du-an" data-nhom="application">
+            <img src="assets/project-3.svg" width="640" height="400" loading="lazy" alt="Ảnh minh họa dự án ứng dụng">
+            <div class="the-du-an-noi-dung">
+              <span class="nhan-nhom">Application</span>
+              <h3>Đếm ký tự và kiểm tra mật khẩu</h3>
+              <p>Đếm chữ thường, chữ hoa, chữ số, khoảng trắng của một chuỗi và kiểm tra mật khẩu theo quy tắc cho trước.</p>
+              <p><strong>Công nghệ:</strong> HTML5, JavaScript</p>
+              <p><strong>Vai trò:</strong> Cá nhân, bài tập học phần JavaScript</p>
+              <div class="du-an-lien-ket"><a href="https://github.com/Tyniz19/bt1-javascript.git" target="_blank" rel="noopener">Mã nguồn</a></div>
+              <button class="nut nut-chinh nut-nho" type="button" data-mo="p3">Xem chi tiết</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. HÀNH TRÌNH ===== -->
+    <section class="khu-vuc khu-vuc-nen" id="hanh-trinh" aria-labelledby="tieu-de-hanh-trinh">
+      <div class="khung">
+        <header class="khu-vuc-dau">
+          <p class="tieu-de-nho">Hành trình</p>
+          <h2 id="tieu-de-hanh-trinh">Học tập &amp; hoạt động</h2>
+        </header>
+        <!-- Sắp xếp từ cũ đến mới. Chỉ ghi điều có thật. -->
+        <ol class="dong-thoi-gian">
+          <li class="moc">
+            <time class="moc-thoi-gian" datetime="2025-09">09/2025</time>
+            <div class="moc-noi-dung">
+              <h3>Bắt đầu học ngành Công nghệ thông tin</h3>
+              <p>Trường Đại học Sư phạm Kỹ thuật - Đại học Đà Nẵng.</p>
+            </div>
+          </li>
+          <li class="moc">
+            <time class="moc-thoi-gian" datetime="2026-05">05/2026</time>
+            <div class="moc-noi-dung">
+              <h3>Đánh giá dữ liệu AI</h3>
+              <p>Làm việc theo quy trình và thời hạn của dự án, ghi nhận các trường hợp mô hình trả lời sai.</p>
+            </div>
+          </li>
+          <li class="moc">
+            <time class="moc-thoi-gian" datetime="2026-09">09/2026</time>
+            <div class="moc-noi-dung">
+              <h3>Học phần Thiết kế web</h3>
+              <p>Xây dựng website portfolio cá nhân bằng HTML5, CSS3 và JavaScript thuần, gồm menu thu gọn, lọc dự án, hộp thoại chi tiết và kiểm tra biểu mẫu.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 7. LIÊN HỆ ===== -->
+    <section class="khu-vuc" id="lien-he" aria-labelledby="tieu-de-lien-he">
+      <div class="khung">
+        <header class="khu-vuc-dau">
+          <p class="tieu-de-nho">Liên hệ</p>
+          <h2 id="tieu-de-lien-he">Cùng trò chuyện nhé</h2>
+        </header>
+        <div class="lien-he-luoi">
+          <div class="lien-he-thong-tin">
+            <p>Bạn muốn trao đổi về cơ hội thực tập, chia sẻ kinh nghiệm làm web hay góp ý cho các dự án của tôi? Đừng ngại nhắn cho tôi qua Email, GitHub hoặc LinkedIn bên dưới nhé!</p>
+            <ul class="ds-lien-he">
+              <li><span>Email</span><a href="mailto:nguyencongdaiphat207@gmail.com">nguyencongdaiphat207@gmail.com</a></li>
+              <li><span>GitHub</span><a href="https://github.com/Tyniz19" target="_blank" rel="noopener">github.com/Tyniz19</a></li>
+              <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/dai-phat-nguyen-cong-04b621425" target="_blank" rel="noopener">linkedin.com/in/dai-phat</a></li>
+            </ul>
+          </div>
+
+          <!-- name của ô nhập (hoTen, email, chuDe, noiDung) là khóa tra luật trong main.js -->
+          <form class="bieu-mau" id="form-lien-he" novalidate aria-labelledby="tieu-de-form">
+            <h3 id="tieu-de-form">Gửi lời nhắn</h3>
+            <p class="bieu-mau-ghi-chu">Đây là biểu mẫu mô phỏng, dữ liệu sẽ không được gửi đi.</p>
+
+            <div class="o-nhap">
+              <label for="ho-ten">Họ tên</label>
+              <input type="text" id="ho-ten" name="hoTen" autocomplete="name" aria-describedby="ho-ten-loi">
+              <p class="loi" id="ho-ten-loi" role="alert"></p>
+            </div>
+            <div class="o-nhap">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-loi">
+              <p class="loi" id="email-loi" role="alert"></p>
+            </div>
+            <div class="o-nhap">
+              <label for="chu-de">Chủ đề</label>
+              <input type="text" id="chu-de" name="chuDe" aria-describedby="chu-de-loi">
+              <p class="loi" id="chu-de-loi" role="alert"></p>
+            </div>
+            <div class="o-nhap">
+              <label for="noi-dung">Nội dung</label>
+              <textarea id="noi-dung" name="noiDung" rows="5" aria-describedby="noi-dung-loi"></textarea>
+              <p class="loi" id="noi-dung-loi" role="alert"></p>
+            </div>
+
+            <button class="nut nut-chinh" type="submit">Gửi lời nhắn</button>
+            <p class="thong-bao" id="thong-bao-form" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 8. CHÂN TRANG ===== -->
+  <footer class="chan-trang">
+    <div class="khung">
+      <div class="chan-trang-chinh">
+        <p>&copy; <span id="nam">2026</span> Nguyễn Công Đại Phát</p>
+        <ul class="chan-trang-lien-ket" aria-label="Hồ sơ trực tuyến">
+          <li><a href="https://github.com/Tyniz19" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/dai-phat-nguyen-cong-04b621425" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+        <button class="nut nut-vien nut-nho nut-ve-dau" type="button">Về đầu trang</button>
+      </div>
+      <div class="nguon">
+        <h2>Nguồn tài nguyên</h2>
+        <ul>
+          <li>Font chữ: Be Vietnam Pro và JetBrains Mono (Google Fonts, giấy phép SIL OFL).</li>
+          <li>Hình minh họa dự án, biểu tượng, favicon: tự vẽ bằng SVG. Ảnh đại diện: ảnh cá nhân.</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Nút nổi về đầu trang (JS ẩn/hiện theo vị trí cuộn) -->
+  <button class="nut-noi nut-ve-dau" id="nut-noi" type="button" aria-label="Về đầu trang" hidden>
+    <svg class="bieu-tuong" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0l-6 6m6-6l6 6"/></svg>
+  </button>
+
+  <!-- Hộp thoại chi tiết dự án: JS đổ nội dung vào #noi-dung-hop-thoai -->
+  <dialog class="hop-thoai" id="hop-thoai-du-an" aria-labelledby="tieu-de-hop-thoai">
+    <div class="hop-thoai-trong">
+      <button class="nut-tron hop-thoai-dong" id="nut-dong-hop-thoai" type="button" aria-label="Đóng chi tiết dự án">
+        <svg class="bieu-tuong" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <img class="hop-thoai-anh" id="anh-hop-thoai" src="assets/project-1.svg" width="640" height="400" alt="">
+      <div class="hop-thoai-noi-dung" id="noi-dung-hop-thoai"></div>
+    </div>
+  </dialog>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
